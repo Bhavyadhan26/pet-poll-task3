@@ -8,8 +8,8 @@ h1{font-size:clamp(42px,8vw,72px);letter-spacing:-.065em;margin:14px 0 28px}
 section{display:flex;gap:18px}button{flex:1;padding:28px 0;border:2px solid #192f33;box-shadow:0 6px #192f33;border-radius:26px;color:inherit;font:bold 24px system-ui;background:#ffc68a;cursor:pointer}
 button+button{background:#abcfc4}button:hover{transform:translateY(-3px)}button:active{box-shadow:none;transform:translateY(5px)}
 span{font-size:76px;display:block}p{margin:30px 0 20px}
-</style></head><body><main><small>PET POLL &nbsp; / &nbsp; 01</small>
+aside{background:white;padding:20px;border-radius:18px;text-align:left}strong{display:flex;justify-content:space-between}#bar{height:14px;margin:12px 0;border-radius:10px;background:linear-gradient(90deg,#e88836 var(--split,50%),#298676 0)}output{font-size:15px;color:#456}</style></head><body><main><small>PET POLL &nbsp; / &nbsp; 01</small>
 <h1>Cats vs Dogs</h1>
 <section><button data-team="cats"><span>🐱</span>Cats</button><button data-team="dogs"><span>🐶</span>Dogs</button></section>
 <p id="message" role="status">Pick your favourite to vote.</p>
-</main><!-- APP --></body></html>
+<aside><strong><b id="cats">Cats</b><b id="dogs">Dogs</b></strong><div id="bar"></div><output id="total">Loading results...</output></aside></main><!-- APP --></body></html>
