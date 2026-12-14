@@ -1,0 +1,31 @@
+name: task3
+services:
+  app:
+    image: ${DOCKERHUB_USER:-local}/pet-poll-task3:${IMAGE_TAG:-1.0.0}
+    build: .
+    ports: ["127.0.0.1:3030:3000"]
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks: [poll]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  mongo:
+    image: mongo:7
+    volumes: [votes:/data/db]
+    networks: [poll]
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+networks:
+  poll:
+    driver: bridge
+volumes:
+  votes:
